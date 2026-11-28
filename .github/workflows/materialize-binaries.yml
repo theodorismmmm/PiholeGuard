@@ -1,0 +1,29 @@
+name: materialize-binaries
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Decode and commit journal images
+        run: |
+          set -euo pipefail
+          test -d tools/payloads
+          cat tools/payloads/binaries.tar.b64.part* | base64 -d > /tmp/binaries.tar
+          tar -tf /tmp/binaries.tar
+          tar -xf /tmp/binaries.tar
+          git rm -rfq tools/payloads
+          git rm -fq .github/workflows/materialize-binaries.yml
+          git add journal/images
+          git config user.name "theodorismmmm"
+          git config user.email "168644391+theodorismmmm@users.noreply.github.com"
+          git commit -m "Add journal images"
+          git push
