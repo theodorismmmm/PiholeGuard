@@ -17,3 +17,11 @@ I want PiHoleGuard to be a small ad blocker that blocks ads and trackers for eve
 ![Board layout plan, 120 x 35 mm](journal/images/board_layout_plan.png)
 
 Hours: 1.5
+
+# Schematic and picking the parts
+
+I drew the schematic in KiCad around the IP5306, so one chip handles charging, the 5 V boost and the power path. I added DW01A + FS8205A on the battery, an INA219 for voltage and current, and USB-C with 5.1 k CC resistors. I looked at a TP4056 plus a separate boost, and at the BQ chargers, but those were either two chips or tiny QFNs I didn't want to hand-solder.
+
+![Bare board, top, after I placed the parts](journal/images/pcb_3d_top.png)
+
+Hours: ___
