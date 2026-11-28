@@ -25,3 +25,13 @@ I drew the schematic in KiCad around the IP5306, so one chip handles charging, t
 ![Bare board, top, after I placed the parts](journal/images/pcb_3d_top.png)
 
 Hours: ___
+
+# PCB layout, DRC and Gerbers
+
+I laid out the 120 x 35 mm board in KiCad and ran DRC until it was clean: 0 errors and 0 unconnected pads. There are still silkscreen warnings where text sits near pads or the board edge, but those are cosmetic. I also tried to export EasyEDA Standard files, not Pro. The first imports failed, and I had to fix the JSON until it actually opened and rounded-tripped.
+
+![Board isometric](journal/images/pcb_3d_iso.png)
+
+![Board underside, including the silkscreen](journal/images/pcb_3d_bottom.png)
+
+Hours: ___
