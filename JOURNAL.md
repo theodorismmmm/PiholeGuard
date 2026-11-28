@@ -65,3 +65,11 @@ I wrote a Python panel for the SH1106 that talks to Pi-hole's v6 API, with a v5 
 ![All UI screens, landscape 128 x 64](journal/images/piholeguard_ui_screens.png)
 
 Hours: ___
+
+# Build docs, how it works, and cost
+
+I wrote a build guide, a how-it-works page and a cost estimate, plus a short note with the battery clearance numbers. COST.md only uses prices we actually checked, like the Formulor sheet prices, and a rough total for one prototype. I didn't invent line-item chip prices, because they were never stored in the BOM. This is still a prototype: no board has been assembled yet.
+
+![Top view of the finished acrylic case](journal/images/acrylic_top_view.png)
+
+Hours: ___
