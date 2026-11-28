@@ -45,3 +45,15 @@ I made assembled 3D views of the HAT with the OLED, the battery and a Pi. The fi
 ![HAT on a Pi Zero 2 W](journal/images/pcb_assembled_on_pi.png)
 
 Hours: ___
+
+# Cases, the window, and making the battery fit
+
+I designed a laser-cut acrylic case and a 3D-printed one. The first screen window was too small and off-centre, so the picture looked tiny and got clipped. The 103450 battery also didn't fit: it hit the nylon posts in the acrylic case and the walls in the printed one. I grew both cases, recentred the window, and checked the fit in OpenSCAD. It clears now, but only by a few tenths of a millimetre.
+
+![Acrylic case, screen visible](journal/images/acrylic_assembled.png)
+
+![103450 LiPo in place in the acrylic case](journal/images/acrylic_battery_in_place.png)
+
+![3D-printed case](journal/images/case_3dprint_assembly.png)
+
+Hours: ___
