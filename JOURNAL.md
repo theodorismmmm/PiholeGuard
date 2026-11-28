@@ -57,3 +57,11 @@ I designed a laser-cut acrylic case and a 3D-printed one. The first screen windo
 ![3D-printed case](journal/images/case_3dprint_assembly.png)
 
 Hours: ___
+
+# OLED panel software
+
+I wrote a Python panel for the SH1106 that talks to Pi-hole's v6 API, with a v5 fallback. The module is mounted upside-down, pins at the front, so the software rotates the image 180 degrees and every screen is a normal landscape 128 x 64 menu. You can watch usage, pause blocking, toggle lists and shut the Pi down on low battery. I renamed the app, the service and the install paths to PiHoleGuard.
+
+![All UI screens, landscape 128 x 64](journal/images/piholeguard_ui_screens.png)
+
+Hours: ___
