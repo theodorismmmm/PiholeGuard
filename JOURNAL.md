@@ -35,3 +35,13 @@ I laid out the 120 x 35 mm board in KiCad and ran DRC until it was clean: 0 erro
 ![Board underside, including the silkscreen](journal/images/pcb_3d_bottom.png)
 
 Hours: ___
+
+# Assembled 3D renders
+
+I made assembled 3D views of the HAT with the OLED, the battery and a Pi. The first isometric shot was taken from the short end of the board, so the landscape 128 x 64 screen looked like it was standing on its side. The Pi and battery also rendered with black faces, because a negative scale had flipped the mesh, and the Pi sat 1.6 mm too high. I fixed the models and re-rendered from the front.
+
+![Assembled HAT, front isometric, landscape screen](journal/images/pcb_assembled_iso.png)
+
+![HAT on a Pi Zero 2 W](journal/images/pcb_assembled_on_pi.png)
+
+Hours: ___
