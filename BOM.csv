@@ -36,3 +36,4 @@ TAPE,1,18-15001,1mm double-sided foam tape 10m,Tape,Berrybase,18-15001,7.90,http
 CASE-CLEAR,1,Acrylic glass XT colorless transparent 3 mm,P2 384x384 laser-cut,Sheet,Formulor,XT colorless 3 mm P2,33.43,https://www.formulor.de/en/,Bottom + F1-F8. Upload sheets/fm colour-swapped SVG (blue = cut). Formulor shows out of stock.
 CASE-GREY,1,Acrylic glass GS grey opaque 7H32 3 mm,P1 181x181 laser-cut,Sheet,Formulor,GS 7H32 3 mm P1,11.91,https://www.formulor.de/en/,Top plate with OLED window (transparent grey no longer offered). Formulor shows out of stock.
 SHIP-FORMULOR,1,Formulor shipping Germany,Shipping Germany,Shipping,Formulor,Shipping DE,5.90,https://www.formulor.de/en/,Germany shipping from the 29 Nov 2026 quote.
+TOTAL,,TOTAL,,,,,146.21,,Sum of Qty x Unit_Price_EUR
