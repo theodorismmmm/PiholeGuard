@@ -8,7 +8,7 @@ total_time: "14h 54m"
 
 # November 28, 2026: Planning
 
-![](https://fabricate.hackclub-assets.com/ea8faef7880505653132fcf7842dfe3dd1df4c3468f17e34b33c8a63642a1550/image-png/IMG_1587.
+![](journal/images/schematic.png)
 
 I want PiHoleGuard to be a small ad blocker that blocks ads and trackers for every device on my home network. I'm building it because I hate constant ads. The plan is a Pi Zero 2 W running Pi-hole, plus a UPS HAT with a 1.3 inch screen and buttons so I can pause blocking without a browser. Today I worked out the power path, the main parts and a 120 x 35 mm layout.
 
