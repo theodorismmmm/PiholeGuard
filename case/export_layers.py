@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Export every acrylic layer: DXF (layers CUT=red / ENGRAVE=blue) + SVG (red 0.01 mm hairline cut, blue engrave fill)
-plus a nested sheet layout and PNG previews.  Needs OpenSCAD 2021+ and ezdxf."""
+
 import subprocess, os, re, ezdxf
 from ezdxf.addons import Importer
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
@@ -24,7 +23,6 @@ for L in LAYERS:
     scad(L, "cut", f"tmp/{L}_cut.dxf"); scad(L, "cut", f"tmp/{L}_cut.svg")
     has_e = L in ENGR
     if has_e: scad(L, "engrave", f"tmp/{L}_eng.dxf"); scad(L, "engrave", f"tmp/{L}_eng.svg")
-    # ---- DXF with named layers + colours (R12-compatible polylines) ----
     doc = ezdxf.new("R2010", setup=False); doc.units = ezdxf.units.MM
     doc.layers.add("CUT", color=1); doc.layers.add("ENGRAVE", color=5)
     msp = doc.modelspace(); n_cut = 0
@@ -32,7 +30,6 @@ for L in LAYERS:
     if has_e:
         for pts in polys_from_dxf(f"tmp/{L}_eng.dxf"): msp.add_lwpolyline(pts, dxfattribs={"layer": "ENGRAVE", "color": 5})
     doc.saveas(f"dxf/{L}.dxf")
-    # ---- SVG: cut = red hairline (#FF0000, 0.01 mm), engrave = blue filled areas (#0000FF) ----
     cut, vb = svg_paths(f"tmp/{L}_cut.svg"); eng = svg_paths(f"tmp/{L}_eng.svg")[0] if has_e else []
     x, y, w, h = map(float, vb.split())
     body = ''.join(f'<path d="{d}" fill="none" stroke="#FF0000" stroke-width="0.01"/>' for d in cut)
@@ -41,7 +38,6 @@ for L in LAYERS:
         f'<title>{L} - 3 mm acrylic</title><g id="ENGRAVE">{ebody}</g><g id="CUT">{body}</g></svg>')
     summary.append((L, n_cut, len(eng)))
 for r in summary: print("%-13s cut contours %3d   engrave paths %3d" % r)
-# ---------------- nested sheets (Formulor formats) ----------------
 import math
 def ents(L):
     d = ezdxf.readfile(f"dxf/{L}.dxf"); return [(e.dxf.layer, [(p[0], p[1]) for p in e.get_points()], e.closed) for e in d.modelspace().query("LWPOLYLINE")]
