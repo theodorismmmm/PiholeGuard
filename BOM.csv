@@ -1,59 +1,38 @@
-Item,Part/LCSC,Qty,Unit EUR,Total EUR,Shop,Link
-"EST. JLCPCB 5 pcs 2-layer PCB 120x35 mm, 1.6 mm, lead-free HASL, green mask — upload Gerbers for exact quote (100x100 mm 5 pcs was $4.00 / about EUR 3.65 on 2026-11-04; this board is 120 mm long so the promo may not apply)",Gerbers: pcb/pihole_ups_hat_gerbers_JLCPCB.zip,5,quote,quote,JLCPCB,https://jlcpcb.com/quote
-EST. JLCPCB shipping to Germany (Global Standard Direct Line was $7.04 / about EUR 6.43 on 2026-11-04) + 19% VAT on goods+shipping + EUR 3 duty per HS code (PCB typically one code 8534) + possible EUR 2 Union Handling Fee (GSDL may pre-collect),,1,est.,est. 15-30 all-in with boards,JLCPCB,https://jlcpcb.com/help/article/eu-customs-reform-faq
-"GPIO 2x20 female 8.5mm socket (J1, bottom); need 1, min buy 5",C5124634 / BOOMELE 2.54-2*20P,5,0.3052,1.53,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C5124634.html
-USB-C 6-pin power-only receptacle (J2); need 1,C5438410 / GCT USB4135-GF-A,1,0.8481,0.85,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C5438410.html
-"JST-PH S2B-PH-K-S battery connector (J4); need 1, min buy 20",C173752 / JST S2B-PH-K-S(LF)(SN),20,0.0368,0.74,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C173752.html
-"IP5306 charger + 5V boost (U1); need 1, min buy 5",C181692 / INJOINIC IP5306,5,0.3204,1.60,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C181692.html
-INA219AIDR current/voltage monitor (U2); need 1,C138706 / TI INA219AIDR,1,0.8554,0.86,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C138706.html
-"DW01A Li-ion protection IC (U3); need 1, min buy 20",C351410 / PUOLOP DW01A,20,0.0230,0.46,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C351410.html
-"FS8205A dual N-MOSFET, TECH PUBLIC only (Q2); need 1, min buy 10",C2830320 / TECH PUBLIC FS8205A,10,0.0464,0.46,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C2830320.html
-"AO3401A P-MOSFET load switch (Q1); need 1, min buy 5",C15127 / AOS AO3401A,5,0.0761,0.38,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C15127.html
-"1uH 4.9A inductor (L1); need 1, min buy 10",C354601 / CENKER CKCS5040-1uH/N,10,0.0505,0.51,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C354601.html
-"Tactile 6x6 5mm switch (SW1,SW3-SW7); need 6, min buy 10",C110153 / K2-1102DP-C4SW-04,10,0.0547,0.55,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C110153.html
-C&K PCM12SMTR power slide switch (SW2); need 1,C221841 / C&K PCM12SMTR,1,1.1734,1.17,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C221841.html
-"Green 3mm LED (LED1); need 1, min buy 20",C181864 / EVERLIGHT 204-10SYGD/S530-E2-L,20,0.0340,0.68,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C181864.html
-"Red 3mm LED (LED2); need 1, min buy 20",C84774 / EVERLIGHT 204-10SDRD/S530-A3-L,20,0.0312,0.62,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C84774.html
-"5.1k 0805 resistor (R1 R2); need 2, min buy 100",C27834 / UNI-ROYAL 0805W8F5101T5E,100,0.0025,0.25,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C27834.html
-"20mR 1W 1206 shunt (R3); need 1, min buy 10",C2924508 / Milliohm HoJLR1206-1W-20mR-1%,10,0.0701,0.70,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C2924508.html
-"100k 0805 resistor (R4 R5); need 2, min buy 100",C149504 / UNI-ROYAL 0805W8F1003T5E,100,0.0034,0.34,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C149504.html
-"10k 0805 resistor (R11); need 1, min buy 100",C17414 / UNI-ROYAL 0805W8F1002T5E,100,0.0030,0.30,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C17414.html
-"180k 0805 resistor (R6); need 1, min buy 100",C17501 / UNI-ROYAL 0805W8F1803T5E,100,0.0031,0.31,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C17501.html
-"330R 0805 resistor (R7 R8); need 2, min buy 100",C17630 / UNI-ROYAL 0805W8F3300T5E,100,0.0042,0.42,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C17630.html
-"100R 0805 resistor (R9); need 1, min buy 100",C17408 / UNI-ROYAL 0805W8F1000T5E,100,0.0031,0.31,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C17408.html
-"1k 0805 resistor (R10); need 1, min buy 100",C17513 / UNI-ROYAL 0805W8F1001T5E,100,0.0027,0.27,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C17513.html
-"10uF 25V 0805 cap (C1 C3); need 2, min buy 20",C15850 / Samsung CL21A106KAYNNNE,20,0.0284,0.57,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C15850.html
-"22uF 25V 0805 cap (C2 C4 C5 C9 C12); need 5, min buy 20",C45783 / Samsung CL21A226MAQNNNE,20,0.0850,1.70,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C45783.html
-"220uF 10V 6.3x5.4 electrolytic (C6, bottom); need 1, min buy 20",C2833309 / KNSCHA RVT220UF10V67RV0037,20,0.0361,0.72,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C2833309.html
-"100nF 0805 cap (C7 C8 C10); need 3, min buy 20",C1711 / Samsung CL21B104KBCNNNC,20,0.0102,0.20,"LCSC (net, VAT not included)",https://www.lcsc.com/product-detail/C1711.html
-"SUBTOTAL LCSC parts (net EUR, LCSC API 2026-11-28, currency=EUR; extras from min buy included)",,,,16.50,LCSC,
-"EST. LCSC shipping to Germany, Global Direct Standard Line (forum reports ~EUR 9-10 in 2026; exact only at checkout). Merchandise is about EUR 16.50 / ~$18 so the under-$15 handling fee should not apply.",,1,est. 9.50,est. 9.00-10.00,LCSC,https://www.lcsc.com/help-center/shipping-delivering/shipping-methods
-EST. LCSC German VAT 19% on parts + shipping (not included in LCSC unit prices),,1,19%,est. 4.85-5.04,LCSC / customs,https://www.lcsc.com/help-center/notice/eu-low-value-import-regulations-2026
-EST. LCSC EU temporary customs duty EUR 3 per first-level category (one category = EUR 3; several HS chapters possible for mixed passives/ICs/connectors),,1,est. 3.00+,est. 3.00-18.00,LCSC / customs,https://www.lcsc.com/help-center/notice/eu-low-value-import-regulations-2026
-"Raspberry Pi Zero 2 W (no header; solder the 40-pin header yourself). In stock, 1-2 days. Berrybase 18.90 EUR is out of stock; Reichelt W 20.20 EUR stock unclear; Reichelt WH with header 24.20 EUR, limited quantity.",SC0510 / RPi Zero 2 W,1,17.90,17.90,Buyzero,https://buyzero.de/products/raspberry-pi-zero-2-w
-"40-pin GPIO male header for Pi Zero, 2.54 mm pitch, total height ~11 mm (BOM asks for 2.5 mm plastic). In stock, 1-2 days. Cheaper at Berrybase 0.90 EUR if you prefer that shop.",2x20 male header,1,1.50,1.50,Buyzero,https://buyzero.de/products/40-pin-gpio-header-fur-raspberry-pi-farblich-kodiert
-"Shipping Buyzero Germany DHL (flat rate, VAT included; free only from 1000 EUR)",,1,7.00,7.00,Buyzero,https://buyzero.de/pages/versandkosten-informationen
-"1.3 in 128x64 SH1106 I2C OLED module, white, 4-pin. Choose GND-VCC-SCL-SDA or VDD-GND-SCK-SDA; the HAT has JP1/JP2 to swap VCC/GND. In stock.",SH1106 1.3in I2C,1,3.90,3.90,Chipglobe,https://chipglobe.shop/produkte/1-3-oled-display-modul-128x64-sh1106/
-"Shipping Chipglobe Germany, Maxibrief up to 1 kg (VAT included; free from 79 EUR)",,1,2.90,2.90,Chipglobe,https://chipglobe.shop/versand-zahlung/
-"LiPo 1S 3.7V 2000mAh 103450 (LP103450) with PCM + JST-PH 2.0 lead, PKNERGY. In stock, ~6-8 days. CHECK POLARITY before plugging into J4.",LP103450 / ZB07009,1,7.95,7.95,Eckstein,https://eckstein-shop.de/LiPo-Akku-Lithium-Ion-Polymer-Batterie-37V-2000mAh-mit-JST-PHR-2-Stecker-LP103450
-EST./likely Eckstein shipping Germany: DHL Warenpost 5.20 EUR is allowed for batteries in DE when goods are under 50 EUR (policy 2026-11-17). Checkout may instead show DHL/DPD packet 7.35 EUR (up to 1 kg).,,1,5.20,5.20,Eckstein,https://eckstein-shop.de/Versandinformationen
-"Verbatim microSDHC 16GB Class 10 UHS-I (enough for Pi-hole). In stock, 1-3 days.",Verbatim 44010 / 23942440109,1,8.90,8.90,Berrybase,https://www.berrybase.de/verbatim-microsdhc-class-10-speicherkarte-16gb
-"USB-A to USB-C cable, 1 m, for charging the HAT from a 5V 2A+ USB-A charger (use one you already have). In stock, 1-3 days.",BlackCotton 20-71025,1,1.90,1.90,Berrybase,https://www.berrybase.de/blackcotton-usb-a-usb-c-kabel-usb-2.0-schwarz-1-0m
-"M2.5 nylon standoff/screw kit, 420 pcs. Covers many screws; does not include exact 3 mm spacers, 11 mm or 15 mm F-F, or 5 mm screws (see shopping_list.md for substitutions). In stock.",DBSET-25-NW,1,13.90,13.90,Berrybase,https://www.berrybase.de/420-teiliges-nylon-abstandshalter-sortiment-in-kunststoffbox-m2-5-weiss
-"M3 brass standoff kit, 120 pcs, 5 mm A/F. No single 24 mm F-F; stack 12 mm pieces and shim after measuring the 8-frame acrylic stack. Screws in the kit are M3x8, not M3x6, which is fine through 3 mm acrylic. In stock.",DBSET-M3.0,1,12.90,12.90,Berrybase,https://www.berrybase.de/120-teiliges-messing-abstandshalter-sortiment-in-kunststoffbox-groesse-m3-0
-"Self-adhesive rubber feet, 10 mm, 4.5 mm tall (case list asked ~3 mm; these are slightly taller). Need 4; sold singly. In stock.",FIX-RF-003,4,0.15,0.60,Berrybase,https://www.berrybase.de/fix-fasten-selbstklebender-fuss-rund-oben-9-5mm-unten-10mm-hoehe-4-5mm-gummi-schwarz
-"OPTIONAL: 1 mm double-sided acrylic foam tape, 10 m roll (only ~2 short strips needed to mount the battery; a hardware-store remnant is enough). In stock.",18-15001,1,7.90,7.90,Berrybase,https://www.berrybase.de/montage-klebeband-doppelseitig-1mm-acryl-transparent-10m
-Shipping Berrybase Germany DHL (VAT included; free from 200 EUR),,1,4.95,4.95,Berrybase,https://www.berrybase.de/versand-und-zahlungsbedingungen/
-"Clear acrylic XT colourless 3 mm, Formulor P2 384x384 mm (BOTTOM + F1..F8). Price incl. VAT, confirmed on Formulor material list 2026-11-28.",XT clear 3 mm P2,1,5.24,5.24,Formulor,https://www.formulor.de/en/materials/acrylic-standard
-"Smoked grey acrylic XT 7A670 transparent 3 mm, Formulor P1 181x181 mm (TOP). Listed as available soon at 1.40 EUR; if not in stock use GS medium grey transparent 7C83 P1 = 3.90 EUR.",XT grey 7A670 3 mm P1,1,1.40,1.40,Formulor,https://www.formulor.de/en/materials/acrylic-standard
-"EST. Formulor laser cutting + engraving time (not a published fixed price; quoted live on upload). Project estimate 2026-11-27: about 10-15 min, EUR 15-35. Mid value used in the high/low grand total only.",laser time,1,est. 15-35,est. 15-35,Formulor,https://www.formulor.de/en
-"Shipping Formulor Germany DHL (VAT included; free from 50 EUR). Order is likely under 50 EUR even with laser, so 5.90 applies.",,1,5.90,5.90,Formulor,https://www.formulor.de/en/acrylic-cut-to-size
-Button caps (5x D-pad + 1x PWR): print stl/acrylic_case_button_caps.stl in PLA/PETG. No shop purchase.,stl/acrylic_case_button_caps.stl,1,0.00,0.00,Print yourself,
-SUBTOTAL Buyzero (Pi + header + shipping),,,,26.40,Buyzero,
-SUBTOTAL Chipglobe (OLED + shipping),,,,6.80,Chipglobe,
-SUBTOTAL Eckstein (battery + Warenpost shipping),,,,13.15,Eckstein,
-"SUBTOTAL Berrybase (SD, cable, kits, feet, tape + shipping)",,,,51.05,Berrybase,
-"SUBTOTAL Formulor known (two sheets + shipping, NO laser)",,,,12.54,Formulor,
-"SUBTOTAL known prices (all DE/Formulor goods+shipping + LCSC net parts; excludes JLC boards, LCSC import, Formulor laser)",,,,126.44,,
-EST. extras: JLC boards+import (15-30) + LCSC ship+VAT+duty (16-33) + Formulor laser (15-35). Union Handling Fee not numbered (unknown line split).,,,,est. 46-98,,
-GRAND TOTAL range (known 126.44 + estimated extras). Europe/Berlin prices checked 2026-11-28.,,,,est. 172-224,,
+Ref,Qty,Part,Value,Package,Supplier,Supplier_Part,Unit_Price_EUR,Link,Notes
+J1,1,BOOMELE 2.54-2*20P,RPi GPIO 2x20 female 8.5mm,PinSocket_2x20_P2.54mm_Vertical,LCSC,C5124634,1.53,https://www.lcsc.com/product-detail/C5124634.html,Board needs 1. LCSC minimum order 5.
+J2,1,GCT USB4135-GF-A,USB-C power,USB_C_Receptacle_GCT_USB4135-GF-A_6P_TopMnt_Horizontal,LCSC,C5438410,0.85,https://www.lcsc.com/product-detail/C5438410.html,Board needs 1.
+J4,1,JST S2B-PH-K-S,Battery JST-PH,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,LCSC,C173752,0.74,https://www.lcsc.com/product-detail/C173752.html,Board needs 1. LCSC minimum order 20.
+U1,1,INJOINIC IP5306,IP5306,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias,LCSC,C181692,1.60,https://www.lcsc.com/product-detail/C181692.html,Board needs 1. LCSC minimum order 5. Solder the exposed thermal pad.
+U2,1,TI INA219AIDR,INA219,SOIC-8_3.9x4.9mm_P1.27mm,LCSC,C138706,0.86,https://www.lcsc.com/product-detail/C138706.html,Board needs 1.
+U3,1,PUOLOP DW01A,DW01A,SOT-23-6,LCSC,C351410,0.46,https://www.lcsc.com/product-detail/C351410.html,Board needs 1. LCSC minimum order 20.
+Q2,1,TECH PUBLIC FS8205A,FS8205A,SOT-23-6,LCSC,C2830320,0.46,https://www.lcsc.com/product-detail/C2830320.html,Must be TECH PUBLIC C2830320. Board needs 1. LCSC minimum order 10.
+Q1,1,AOS AO3401A,AO3401A,SOT-23,LCSC,C15127,0.38,https://www.lcsc.com/product-detail/C15127.html,Board needs 1. LCSC minimum order 5.
+L1,1,CENKER CKCS5040-1uH/N,1uH 4.9A,L_Cenker_CKCS5040,LCSC,C354601,0.51,https://www.lcsc.com/product-detail/C354601.html,Board needs 1. LCSC minimum order 10.
+SW1 SW3 SW4 SW5 SW6 SW7,1,K2-1102DP-C4SW-04,Tactile 6x6 THT 5mm,SW_PUSH_6mm_H5mm,LCSC,C110153,0.55,https://www.lcsc.com/product-detail/C110153.html,Board needs 6. LCSC minimum order 10.
+SW2,1,C&K PCM12SMTR,ON/OFF,SW_SPDT_PCM12,LCSC,C221841,1.17,https://www.lcsc.com/product-detail/C221841.html,Board needs 1.
+LED1,1,Everlight 204-10SYGD/S530-E2-L,Green 3mm,LED_D3.0mm,LCSC,C181864,0.68,https://www.lcsc.com/product-detail/C181864.html,Board needs 1. LCSC minimum order 20.
+LED2,1,Everlight 204-10SDRD/S530-A3-L,Red 3mm,LED_D3.0mm,LCSC,C84774,0.62,https://www.lcsc.com/product-detail/C84774.html,Board needs 1. LCSC minimum order 20.
+R1 R2,1,0805W8F5101T5E,5.1k,R_0805_2012Metric,LCSC,C27834,0.25,https://www.lcsc.com/product-detail/C27834.html,Board needs 2. LCSC minimum order 100.
+R3,1,HoJLR1206-1W-20mR-1%,20mR 1W,R_1206_3216Metric,LCSC,C2924508,0.70,https://www.lcsc.com/product-detail/C2924508.html,Board needs 1. LCSC minimum order 10.
+R4 R5,1,0805W8F1003T5E,100k,R_0805_2012Metric,LCSC,C149504,0.34,https://www.lcsc.com/product-detail/C149504.html,Board needs 2. LCSC minimum order 100.
+R11,1,0805W8F1002T5E,10k,R_0805_2012Metric,LCSC,C17414,0.30,https://www.lcsc.com/product-detail/C17414.html,Board needs 1. LCSC minimum order 100.
+R6,1,0805W8F1803T5E,180k,R_0805_2012Metric,LCSC,C17501,0.31,https://www.lcsc.com/product-detail/C17501.html,Board needs 1. LCSC minimum order 100.
+R7 R8,1,0805W8F3300T5E,330R,R_0805_2012Metric,LCSC,C17630,0.42,https://www.lcsc.com/product-detail/C17630.html,Board needs 2. LCSC minimum order 100.
+R9,1,0805W8F1000T5E,100R,R_0805_2012Metric,LCSC,C17408,0.31,https://www.lcsc.com/product-detail/C17408.html,Board needs 1. LCSC minimum order 100.
+R10,1,0805W8F1001T5E,1k,R_0805_2012Metric,LCSC,C17513,0.27,https://www.lcsc.com/product-detail/C17513.html,Board needs 1. LCSC minimum order 100.
+C1 C3,1,CL21A106KAYNNNE,10uF 25V,C_0805_2012Metric,LCSC,C15850,0.57,https://www.lcsc.com/product-detail/C15850.html,Board needs 2. LCSC minimum order 20.
+C2 C4 C5 C9 C12,1,CL21A226MAQNNNE,22uF 25V,C_0805_2012Metric,LCSC,C45783,1.70,https://www.lcsc.com/product-detail/C45783.html,Board needs 5. LCSC minimum order 20.
+C6,1,RVT220UF10V67RV0037,220uF 10V,CP_Elec_6.3x5.4,LCSC,C2833309,0.72,https://www.lcsc.com/product-detail/C2833309.html,"Board needs 1, bottom side. LCSC minimum order 20."
+C7 C8 C10,1,CL21B104KBCNNNC,100nF,C_0805_2012Metric,LCSC,C1711,0.20,https://www.lcsc.com/product-detail/C1711.html,Board needs 3. LCSC minimum order 20.
+PI1,1,Raspberry Pi Zero 2 W,Pi Zero 2 W,Board,Buyzero,SC0510,17.90,https://buyzero.de/products/raspberry-pi-zero-2-w,Solder the 40-pin header yourself.
+HDR1,1,40-pin GPIO male header,2x20 male header,PinHeader_2x20_P2.54mm,Buyzero,40-pin GPIO header,1.50,https://buyzero.de/products/40-pin-gpio-header-fur-raspberry-pi-farblich-kodiert,Fits the Pi Zero 2 W. Pitch 2.54 mm.
+OLED1,1,SH1106 1.3in 128x64 I2C OLED,1.3in SH1106 OLED,Module 4-pin,Chipglobe,SH1106 1.3in I2C,3.90,https://chipglobe.shop/produkte/1-3-oled-display-modul-128x64-sh1106/,Fits J3. Use JP1/JP2 if VCC and GND are swapped.
+BAT1,1,PKNERGY LP103450,LiPo 1S 3.7V 2000mAh 103450,103450 JST-PH,Eckstein,ZB07009,7.95,https://eckstein-shop.de/LiPo-Akku-Lithium-Ion-Polymer-Batterie-37V-2000mAh-mit-JST-PHR-2-Stecker-LP103450,Check polarity before plugging into J4.
+SD1,1,Verbatim 44010,microSDHC 16GB Class 10,microSD,Berrybase,23942440109,8.90,https://www.berrybase.de/verbatim-microsdhc-class-10-speicherkarte-16gb,
+CABLE1,1,BlackCotton 20-71025,USB-A to USB-C cable 1m,Cable,Berrybase,20-71025,1.90,https://www.berrybase.de/blackcotton-usb-a-usb-c-kabel-usb-2.0-schwarz-1-0m,Charges the HAT. Use a 5V 2A or stronger USB-A charger.
+HW-M25,1,DBSET-25-NW,M2.5 nylon standoff and screw kit,Kit,Berrybase,DBSET-25-NW,13.90,https://www.berrybase.de/420-teiliges-nylon-abstandshalter-sortiment-in-kunststoffbox-m2-5-weiss,420-piece kit. Some lengths may need shimming.
+HW-M3,1,DBSET-M3.0,M3 brass standoff kit,Kit,Berrybase,DBSET-M3.0,12.90,https://www.berrybase.de/120-teiliges-messing-abstandshalter-sortiment-in-kunststoffbox-groesse-m3-0,120-piece kit. Stack pieces for the 24 mm corner posts.
+FEET,1,FIX-RF-003,Self-adhesive rubber feet 10mm,Foot,Berrybase,FIX-RF-003,0.60,https://www.berrybase.de/fix-fasten-selbstklebender-fuss-rund-oben-9-5mm-unten-10mm-hoehe-4-5mm-gummi-schwarz,"Four feet, sold singly, pack price for 4."
+TAPE,1,18-15001,1mm double-sided foam tape 10m,Tape,Berrybase,18-15001,7.90,https://www.berrybase.de/montage-klebeband-doppelseitig-1mm-acryl-transparent-10m,Optional. Only two short strips are needed for the battery.
+CASE-CLEAR,1,Formulor XT clear 3mm P2,Clear acrylic 3mm P2 384x384mm,Sheet,Formulor,XT clear 3 mm P2,5.24,https://www.formulor.de/en/materials/acrylic-standard,BOTTOM and F1 to F8. Laser cutting is priced when the sheets are uploaded and is not in this file.
+CASE-GREY,1,Formulor XT grey 7A670 3mm P1,Smoked grey acrylic 3mm P1 181x181mm,Sheet,Formulor,XT grey 7A670 3 mm P1,1.40,https://www.formulor.de/en/materials/acrylic-standard,Top plate. Listed as available soon. Alternative is GS 7C83 P1.
