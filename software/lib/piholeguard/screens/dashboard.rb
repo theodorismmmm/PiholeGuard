@@ -12,11 +12,6 @@ module PiHoleGuard
       def draw(c, app, _page)
         Header.draw(c, title, app)
         s = app.summary
-        unless s
-          c.text(4, 28, app.error || "Connecting...")
-          return
-        end
-
         Icons.shield(c, 2, 14, on: s.blocking)
         big = s.blocked.to_i < 100_000 ? Format.grouped(s.blocked) : Format.human(s.blocked)
         c.text(16, 10, big, font: Font::LARGE)

@@ -3,15 +3,9 @@ require "json"
 module PiHoleGuard
   class Config
     DEFAULTS = {
-      "pihole_url" => "http://127.0.0.1",
-      "password" => "",
       "rotate" => 2,
       "brightness" => 200,
       "screen_timeout" => 60,
-      "low_batt_shutdown_pct" => 5,
-      "low_batt_shutdown_volts" => 3.45,
-      "shunt_ohms" => 0.020,
-      "poll_seconds" => 5,
       "gpiochip" => "auto"
     }.freeze
 
@@ -24,7 +18,7 @@ module PiHoleGuard
 
     def self.load(path = self.path)
       data = File.exist?(path) ? JSON.parse(File.read(path)) : {}
-      new(DEFAULTS.merge(data), path)
+      new(DEFAULTS.merge(data.slice(*DEFAULTS.keys)), path)
     rescue JSON::ParserError => e
       warn "config: #{e.message}"
       new(DEFAULTS.dup, path)
