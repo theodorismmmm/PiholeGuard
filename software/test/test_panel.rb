@@ -6,52 +6,84 @@ class TestPanel < Minitest::Test
 
   def app
     @time = 1000.0
-    pihole = PiHole.new(url: "http://sample", password: "x", http: SamplePiHole.new)
-    pihole.login
-    @powered = []
-    a = App.new(Config.new(Config::DEFAULTS.dup), pihole, clock: -> { @time }, power: ->(action) { @powered << action })
-    a.live = false
+    a = App.new(Config.new(Config::DEFAULTS.dup), clock: -> { @time })
     a.skip_splash
-    a.summary = pihole.summary
     a
+  end
+
+  def open_system_battery(a)
+    4.times { a.press(:down) }
+    a.press(:ok)
+    a.press(:right)
+    a.press(:right)
   end
 
   def test_navigation_and_confirm_defaults_to_no
     a = app
-    4.times { a.press(:down) }
-    a.press(:ok)
+    open_system_battery(a)
     assert_kind_of Screens::System, a.stack.last
-    a.press(:right)
-    a.press(:right)
     a.press(:ok)
     assert_equal "Shut down now?", a.confirm[:question]
     a.press(:ok)
-    assert_empty @powered
+    assert_nil a.confirm
+    assert_kind_of Screens::System, a.stack.last
+  end
+
+  def test_shutdown_only_shows_feedback
+    a = app
+    open_system_battery(a)
     a.press(:ok)
     a.press(:up)
     a.press(:ok)
-    assert_equal [:poweroff], @powered
+    assert_nil a.confirm
+    assert_kind_of Screens::System, a.stack.last
+    assert a.render.pixel_data.count(1) > 100
   end
 
-  def test_low_battery_shuts_down_after_a_minute
+  def test_reboot_replays_the_splash
     a = app
-    a.battery = Battery.new(nil).interpret(3.30, 0.3, false)
-    a.housekeeping
-    @time += 61
-    a.housekeeping
-    assert_empty @powered
-    @time += 3
-    a.housekeeping
-    assert_equal [:poweroff], @powered
+    4.times { a.press(:down) }
+    a.press(:ok)
+    a.press(:right)
+    a.press(:ok)
+    a.press(:up)
+    a.press(:ok)
+    splash = Canvas.new
+    Screens::Overlays.splash(splash)
+    assert_equal splash, a.render
+    @time += App::SPLASH_SECONDS + 0.1
+    assert_kind_of Menu, a.stack.last
+    assert_equal 1, a.stack.size
   end
 
-  def test_usb_power_never_triggers_shutdown
+  def test_pause_is_simulated
     a = app
-    a.battery = Battery.new(nil).interpret(3.30, -0.5, true)
-    a.housekeeping
-    @time += 120
-    a.housekeeping
-    assert_empty @powered
+    2.times { a.press(:down) }
+    a.press(:ok)
+    3.times { a.press(:down) }
+    a.press(:ok)
+    assert a.busy?
+    assert a.summary.blocking
+    @time += App::TASK_SECONDS
+    a.render
+    refute a.busy?
+    refute a.summary.blocking
+    assert_equal 300, a.summary.timer
+    @time += 301
+    assert a.summary.blocking
+  end
+
+  def test_group_toggle_only_changes_demo_data
+    a = app
+    3.times { a.press(:down) }
+    a.press(:ok)
+    a.press(:down)
+    a.press(:ok)
+    a.press(:down)
+    a.press(:ok)
+    @time += App::TASK_SECONDS
+    a.render
+    assert_equal ["Kids devices", true], a.demo.groups[1]
   end
 
   def test_screen_timeout_and_wake
@@ -66,10 +98,16 @@ class TestPanel < Minitest::Test
 
   def test_every_screen_renders
     a = app
-    [[], [:ok], %i[back down ok], [:right], [:right], %i[back down ok], %i[back down ok]].each do |keys|
+    [[], [:ok], %i[back down ok], [:right], [:right], %i[back down ok], %i[back down ok], %i[back down ok]].each do |keys|
       keys.each { |k| a.press(k) }
-      canvas = a.render
-      assert canvas.pixel_data.count(1) > 100
+      assert a.render.pixel_data.count(1) > 100
+    end
+  end
+
+  def test_no_real_functionality_left
+    source = Dir[File.join(__dir__, "../lib/**/*.rb")].map { |f| File.read(f) }.join
+    %w[Net::HTTP sudo systemctl Process.spawn read_register /api/ poweroff].each do |word|
+      refute source.include?(word), "found #{word}"
     end
   end
 
@@ -130,12 +168,21 @@ class TestPanel < Minitest::Test
     assert_equal({ 27 => true, 26 => false }, lines.written.last)
   end
 
+  def test_leds_follow_demo_state
+    a = app
+    lines = FakeLines.new
+    leds = Leds.new(lines)
+    a.housekeeping(leds)
+    assert_equal :on, leds.modes[Leds::GREEN]
+    assert_equal :off, leds.modes[Leds::RED]
+  end
+
   def test_simulator_writes_pngs
     Dir.mktmpdir do |dir|
-      PiHoleGuard::Simulator.new(dir).run
+      count = PiHoleGuard::Simulator.new(dir).run
       files = Dir.children(dir).sort
       assert_includes files, "contact_sheet.png"
-      assert_equal 14, files.size
+      assert_equal count + 1, files.size
       assert_equal "\x89PNG".b, File.binread(File.join(dir, "02_dashboard.png"), 4)
     end
   end
