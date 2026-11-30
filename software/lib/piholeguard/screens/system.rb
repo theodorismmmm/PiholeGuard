@@ -20,7 +20,7 @@ module PiHoleGuard
 
       def ok(app)
         app.power_action(:reboot) if app.subpage == 1
-        app.power_action(:poweroff) if app.subpage == 2
+        app.power_action(:shutdown) if app.subpage == 2
       end
 
       private
@@ -31,8 +31,7 @@ module PiHoleGuard
         c.text(2, 13, "IP  #{info[:ip] || '--'}")
         c.text(2, 26, "WiFi #{info[:ssid].to_s[0, 15]}")
         c.text(2, 39, "Signal #{info[:wifi_quality] || '--'}/70  #{info[:host].to_s[0, 9]}", font: Font::SMALL)
-        status = "API v#{app.pihole.version || '?'}  #{app.error || 'connected'}"
-        c.text(2, 50, status[0, 21], font: Font::SMALL)
+        c.text(2, 50, "Demo mode, no network", font: Font::SMALL)
       end
 
       def health(c, app)
@@ -48,18 +47,14 @@ module PiHoleGuard
       def battery(c, app)
         b = app.battery
         Header.draw(c, "Battery", app)
-        if b.ok
-          c.rect(4, 15, 54, 39)
-          c.rect(5, 16, 53, 38)
-          c.fill_rect(55, 22, 58, 32)
-          width = (45 * b.percent / 100).to_i
-          c.fill_rect(7, 18, 7 + width, 36) if width.positive?
-          c.text(64, 14, format("%d%%", b.percent.round), font: Font::LARGE)
-          c.text(2, 42, format("%.2f V  %+d mA", b.volts, (b.amps * 1000).round))
-          c.text(2, 54, battery_state(b), font: Font::SMALL)
-        else
-          c.text(2, 24, "INA219 not found")
-        end
+        c.rect(4, 15, 54, 39)
+        c.rect(5, 16, 53, 38)
+        c.fill_rect(55, 22, 58, 32)
+        width = (45 * b.percent / 100).to_i
+        c.fill_rect(7, 18, 7 + width, 36) if width.positive?
+        c.text(64, 14, format("%d%%", b.percent.round), font: Font::LARGE)
+        c.text(2, 42, format("%.2f V  %+d mA", b.volts, (b.amps * 1000).round))
+        c.text(2, 54, battery_state(b), font: Font::SMALL)
         c.text(64, 54, "OK = off", font: Font::SMALL)
       end
 

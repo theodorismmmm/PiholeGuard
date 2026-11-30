@@ -13,30 +13,13 @@ module PiHoleGuard
 
     def run
       FileUtils.mkdir_p(@out)
-      setup
+      @app = App.new(Config.new(Config::DEFAULTS.dup), clock: -> { @time })
       screens
       contact_sheet
       @shots.size
     end
 
     private
-
-    def setup
-      @http = SamplePiHole.new
-      pihole = PiHole.new(url: "http://sample", password: "sample", http: @http)
-      pihole.login
-      config = Config.new(Config::DEFAULTS.dup)
-      @app = App.new(config, pihole, clock: -> { @time }, power: ->(_action) {})
-      @app.live = false
-      @app.skip_splash
-      @app.summary = pihole.summary
-      @app.history = pihole.history
-      @app.top_blocked = pihole.top_blocked(5)
-      @app.top_clients = pihole.top_clients(5)
-      @app.system = { temp: 46.2, load: 0.21, uptime: "3d 4h 12m", mem: 38.0, ip: "192.168.1.53",
-                      ssid: "HomeWiFi", wifi_quality: 58, wifi_level: 3, host: "pihole" }
-      @app.battery = Battery.new(nil).interpret(3.96, 0.42, false)
-    end
 
     def screens
       @app.show_splash
@@ -59,17 +42,19 @@ module PiHoleGuard
       snap("08_system_network")
       press(:right)
       snap("09_system_health")
-      @app.battery = Battery.new(nil).interpret(4.05, -0.85, true)
+      @app.demo.battery = Demo::Battery.new(volts: 4.05, amps: -0.85, percent: 70.0,
+                                            charging: true, full: false, usb: true)
       press(:right)
       snap("10_system_battery")
       press(:ok)
       snap("11_confirm_shutdown")
-      press(:back, :back, :up, :up, :up, :up)
-      @http.blocking = false
-      @http.timer = 287
-      @app.summary = @app.pihole.summary
-      press(:ok)
-      snap("12_dashboard_paused")
+      press(:back, :back, :up, :up, :up, :up, :down, :down, :ok, :down, :down, :ok)
+      snap("12_pausing")
+      @time += App::TASK_SECONDS
+      @app.render
+      @time += 12
+      press(:back, :up, :up, :ok)
+      snap("13_dashboard_paused")
     end
 
     def press(*keys)
