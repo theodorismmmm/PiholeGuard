@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+require_relative "../lib/piholeguard"
+
+$stdout.sync = true
+
+if ENV["PIHOLEGUARD_SIM"]
+  out = ENV["PIHOLEGUARD_SIM"] == "1" ? "previews" : ENV["PIHOLEGUARD_SIM"]
+  count = PiHoleGuard::Simulator.new(out).run
+  puts "rendered #{count} screens to #{out}"
+else
+  PiHoleGuard::Hardware.new(PiHoleGuard::Config.load).run
+end
