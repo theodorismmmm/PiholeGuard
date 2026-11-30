@@ -1,39 +1,27 @@
 module PiHoleGuard
   class App
     SPLASH_SECONDS = 2.5
-    LOW_BATTERY_GRACE = 60
+    TASK_SECONDS = 1.2
 
-    attr_reader :pihole, :config, :stack, :subpage, :confirm
-    attr_accessor :summary, :history, :top_blocked, :top_clients, :system, :battery, :error,
-                  :screen_on, :clock, :power, :display, :live
+    attr_reader :demo, :config, :stack, :subpage, :confirm
+    attr_accessor :screen_on, :display
 
-    def initialize(config, pihole, clock: -> { Time.now.to_f }, power: nil)
+    def initialize(config, clock: -> { Time.now.to_f })
       @config = config
-      @pihole = pihole
       @clock = clock
-      @power = power || ->(action) { Process.detach(Process.spawn("sudo", "systemctl", action.to_s)) }
-      @summary = nil
-      @history = []
-      @top_blocked = []
-      @top_clients = []
-      @system = {}
-      @battery = Battery::Reading.new(ok: false)
-      @error = nil
+      @demo = Demo.new(now)
       @toast = nil
       @toast_until = 0
-      @busy = nil
+      @task = nil
       @confirm = nil
       @screen_on = true
       @last_input = now
-      @low_since = nil
       @splash_until = now + SPLASH_SECONDS
       @timeout_index = Config::TIMEOUTS.index(config["screen_timeout"]) || 2
       @bright_index = Config::BRIGHTNESS.each_index.min_by { |i| (Config::BRIGHTNESS[i] - config["brightness"]).abs }
       @main = build_main_menu
       @stack = [@main]
       @subpage = 0
-      @live = true
-      @shutdown_at = nil
     end
 
     def now
@@ -44,23 +32,36 @@ module PiHoleGuard
       @splash_until = 0
     end
 
-    def show_splash
-      @splash_until = Float::INFINITY
+    def show_splash(seconds = Float::INFINITY)
+      @splash_until = now + seconds
     end
 
-    def poll
-      @pihole.login unless @pihole.version
-      @summary = @pihole.summary
-      @error = nil
-      if usage_open?
-        @history = @pihole.history
-        @top_blocked = @pihole.top_blocked(5)
-        @top_clients = @pihole.top_clients(5)
-      end
-    rescue StandardError => e
-      @error = "Pi-hole: #{e.class.name.split('::').last}"
-    ensure
-      @system = SystemInfo.read
+    def summary
+      @demo.summary(now)
+    end
+
+    def history
+      @demo.history
+    end
+
+    def top_blocked
+      @demo.top_blocked
+    end
+
+    def top_clients
+      @demo.top_clients
+    end
+
+    def system
+      @demo.system
+    end
+
+    def battery
+      @demo.battery
+    end
+
+    def busy?
+      !@task.nil?
     end
 
     def flash(message, seconds = 2.0)
@@ -68,19 +69,8 @@ module PiHoleGuard
       @toast_until = now + seconds
     end
 
-    def in_background(label, done = "Done")
-      Thread.new do
-        @busy = label
-        begin
-          yield
-          flash(done)
-        rescue StandardError => e
-          flash("Failed: #{e.class.name.split('::').last}")
-        ensure
-          @busy = nil
-          poll if @live
-        end
-      end
+    def fake_task(label, done, &effect)
+      @task = { label: label, done: done, finish: now + TASK_SECONDS, effect: effect }
     end
 
     def ask(question, &on_yes)
@@ -98,10 +88,13 @@ module PiHoleGuard
     end
 
     def power_action(action)
-      question = action == :reboot ? "Reboot now?" : "Shut down now?"
-      ask(question) do
-        flash(action == :reboot ? "Rebooting.." : "Bye!", 5)
-        @power.call(action)
+      if action == :reboot
+        ask("Reboot now?") do
+          @stack = [@main]
+          show_splash(SPLASH_SECONDS)
+        end
+      else
+        ask("Shut down now?") { flash("Bye! (demo)", 3) }
       end
     end
 
@@ -125,6 +118,7 @@ module PiHoleGuard
     end
 
     def render(canvas = Canvas.new)
+      finish_task
       canvas.clear
       if now < @splash_until
         Screens::Overlays.splash(canvas)
@@ -135,8 +129,8 @@ module PiHoleGuard
       top.is_a?(Menu) ? Screens::MenuScreen.draw(canvas, top, self) : top.draw(canvas, self, @subpage)
       if @confirm
         Screens::Overlays.confirm(canvas, @confirm[:question], @confirm[:selected])
-      elsif @busy
-        Screens::Overlays.busy(canvas, @busy, now)
+      elsif @task
+        Screens::Overlays.busy(canvas, @task[:label], now)
       elsif now < @toast_until
         Screens::Overlays.toast(canvas, @toast)
       end
@@ -144,31 +138,26 @@ module PiHoleGuard
     end
 
     def housekeeping(leds = nil)
+      finish_task
       timeout = Config::TIMEOUTS[@timeout_index]
-      sleep_screen if @screen_on && timeout.positive? && now - @last_input > timeout && !@busy
+      sleep_screen if @screen_on && timeout.positive? && now - @last_input > timeout && !@task
       update_leds(leds) if leds
-      check_low_battery
-      return unless @shutdown_at && now >= @shutdown_at
-
-      @shutdown_at = nil
-      @power.call(:poweroff)
-    end
-
-    def low_battery?
-      b = @battery
-      b.ok && !b.usb && (b.percent <= @config["low_batt_shutdown_pct"] || b.volts < @config["low_batt_shutdown_volts"])
     end
 
     private
 
+    def finish_task
+      return unless @task && now >= @task[:finish]
+
+      task = @task
+      @task = nil
+      task[:effect]&.call
+      flash(task[:done])
+    end
+
     def push_page(page)
       @stack << page
       @subpage = 0
-      Thread.new { poll } if @live
-    end
-
-    def usage_open?
-      @stack.last.is_a?(Screens::Usage)
     end
 
     def confirm_key(key)
@@ -210,9 +199,9 @@ module PiHoleGuard
 
     def blocking_menu
       Menu.new("Ad blocking") do |m|
-        m.item("Enable blocking") { in_background("Enabling", "Blocking ON") { @pihole.set_blocking(true) } }
+        m.item("Enable blocking") { fake_task("Enabling", "Blocking ON") { @demo.enable } }
         m.item("Disable") do
-          ask("Disable blocking?") { in_background("Disabling", "Blocking OFF") { @pihole.set_blocking(false) } }
+          ask("Disable blocking?") { fake_task("Disabling", "Blocking OFF") { @demo.disable } }
         end
         m.item("Pause 30 s") { pause(30, "Paused 30 s") }
         m.item("Pause 5 min") { pause(300, "Paused 5 min") }
@@ -221,38 +210,30 @@ module PiHoleGuard
     end
 
     def pause(seconds, done)
-      in_background("Pausing", done) { @pihole.set_blocking(false, seconds) }
+      fake_task("Pausing", done) { @demo.pause(seconds, now) }
     end
 
     def settings_menu
       Menu.new("Settings") do |m|
         m.item("Update gravity") do
-          ask("Update blocklists?") { in_background("Updating gravity", "Gravity updated") { @pihole.update_gravity } }
+          ask("Update blocklists?") { fake_task("Updating gravity", "Gravity updated") }
         end
-        m.item("Groups") { toggle_menu("Groups", :groups, :toggle_group) }
-        m.item("Blocklists") { toggle_menu("Blocklists", :lists, :toggle_list) }
+        m.item("Groups") { toggle_menu("Groups", @demo.groups, :toggle_group) }
+        m.item("Blocklists") { toggle_menu("Blocklists", @demo.lists, :toggle_list) }
         m.item("Brightness", -> { "#{@bright_index + 1}/#{Config::BRIGHTNESS.size}" }) { cycle_brightness }
         m.item("Screen timeout", -> { Format.duration(Config::TIMEOUTS[@timeout_index]) }) { cycle_timeout }
         m.item("Sleep screen") { sleep_screen }
       end
     end
 
-    def toggle_menu(title, getter, toggler)
-      rows = @pihole.public_send(getter)
-      return flash("Needs Pi-hole v6") if rows.empty?
-
+    def toggle_menu(title, rows, toggler)
       @stack << Menu.new(title) do |m|
-        rows.each do |label, enabled, record|
-          m.item(label.to_s[0, 16], -> { enabled ? "ON" : "off" }) do
-            in_background("Saving", "Saved") do
-              @pihole.public_send(toggler, record)
-              @stack.pop if @stack.last.is_a?(Menu) && @stack.last.title == title
-            end
+        rows.each_with_index do |row, index|
+          m.item(row[0][0, 16], -> { row[1] ? "ON" : "off" }) do
+            fake_task("Saving", "Saved") { @demo.public_send(toggler, index) }
           end
         end
       end
-    rescue StandardError => e
-      flash("Failed: #{e.class.name.split('::').last}")
     end
 
     def cycle_brightness
@@ -269,32 +250,12 @@ module PiHoleGuard
     end
 
     def update_leds(leds)
-      leds.green = if @summary.nil? then :off
-                   elsif @summary.blocking then :on
-                   else :pulse
-                   end
-      return unless @battery.ok
-
-      warning = !@battery.usb && @battery.percent <= @config["low_batt_shutdown_pct"] + 10
-      leds.red = if @battery.charging then :on
-                 elsif warning then :blip
+      leds.green = summary.blocking ? :on : :pulse
+      b = battery
+      leds.red = if b.charging then :on
+                 elsif !b.usb && b.percent <= 15 then :blip
                  else :off
                  end
-    end
-
-    def check_low_battery
-      unless low_battery?
-        @low_since = nil
-        return
-      end
-
-      @low_since ||= now
-      return if now - @low_since <= LOW_BATTERY_GRACE
-
-      flash("Battery empty", 30)
-      wake
-      @low_since = now + 3600
-      @shutdown_at = now + 3
     end
   end
 end
