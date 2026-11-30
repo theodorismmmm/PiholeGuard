@@ -35,5 +35,10 @@ FEET,1,FIX-RF-003,Self-adhesive rubber feet 10mm,Foot,Berrybase,FIX-RF-003,0.60,
 TAPE,1,18-15001,1mm double-sided foam tape 10m,Tape,Berrybase,18-15001,7.90,https://www.berrybase.de/montage-klebeband-doppelseitig-1mm-acryl-transparent-10m,Optional. Only two short strips are needed for the battery.
 CASE-CLEAR,1,Acrylic glass XT colorless transparent 3 mm,P2 384x384 laser-cut,Sheet,Formulor,XT colorless 3 mm P2,33.43,https://www.formulor.de/en/,Bottom + F1-F8. Upload sheets/fm colour-swapped SVG (blue = cut). Formulor shows out of stock.
 CASE-GREY,1,Acrylic glass GS grey opaque 7H32 3 mm,P1 181x181 laser-cut,Sheet,Formulor,GS 7H32 3 mm P1,11.91,https://www.formulor.de/en/,Top plate with OLED window (transparent grey no longer offered). Formulor shows out of stock.
+SHIP-LCSC,1,LCSC shipping Germany,Global Direct Standard Line,Shipping,LCSC,Shipping DE,11.34,https://www.lcsc.com/,Global Direct Standard Line shipping from the 29 Nov 2026 quote. Converted from USD 12.43 using the Frankfurter USD-EUR rate 0.91266 dated 2026-11-27.
+SHIP-PIHUT,1,The Pi Hut shipping Germany,Shipping Germany,Shipping,The Pi Hut,Shipping DE,11.98,https://thepihut.com/,Shipping from the 29 Nov 2026 quote. Converted from GBP 10.00 using the Frankfurter GBP-EUR rate 1.1975 dated 2026-11-27.
+SHIP-CHIPGLOBE,1,Chipglobe shipping Germany,Deutsche Post Maxibrief,Shipping,Chipglobe,Shipping DE,2.90,https://chipglobe.shop/,Deutsche Post Maxibrief shipping from the 29 Nov 2026 quote.
+SHIP-REICHELT,1,Reichelt shipping Germany,Shipping Germany,Shipping,Reichelt,Shipping DE,5.95,https://www.reichelt.de/,Germany shipping from the 29 Nov 2026 quote.
+SHIP-BERRYBASE,1,Berrybase shipping Germany,DHL Paket,Shipping,Berrybase,Shipping DE,4.95,https://www.berrybase.de/,DHL Paket shipping from the 29 Nov 2026 quote.
 SHIP-FORMULOR,1,Formulor shipping Germany,Shipping Germany,Shipping,Formulor,Shipping DE,5.90,https://www.formulor.de/en/,Germany shipping from the 29 Nov 2026 quote.
-TOTAL,,TOTAL,,,,,146.21,,Sum of Qty x Unit_Price_EUR
+TOTAL,,TOTAL,,,,,183.33,,Sum of Qty x Unit_Price_EUR
