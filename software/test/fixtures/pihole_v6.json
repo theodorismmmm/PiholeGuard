@@ -1,0 +1,170 @@
+{
+  "auth": {
+    "session": {
+      "valid": true,
+      "totp": false,
+      "sid": "vFA+EP4MQ5JJvJg+3Q2Jnw=",
+      "csrf": "Ux87YTIiMOf/GKCefVIOMw=",
+      "validity": 1800,
+      "message": "app-password correct"
+    },
+    "took": 0.0412
+  },
+  "blocking_enabled": {
+    "blocking": "enabled",
+    "timer": null,
+    "took": 2.0e-05
+  },
+  "blocking_paused": {
+    "blocking": "disabled",
+    "timer": 287.4,
+    "took": 2.0e-05
+  },
+  "groups": {
+    "groups": [
+      {
+        "name": "Default",
+        "comment": "The default group",
+        "enabled": true,
+        "id": 0,
+        "date_added": 1764000000,
+        "date_modified": 1764000000
+      },
+      {
+        "name": "Kids devices",
+        "comment": null,
+        "enabled": false,
+        "id": 1,
+        "date_added": 1764000000,
+        "date_modified": 1764000000
+      }
+    ],
+    "took": 0.0004
+  },
+  "history": {
+    "history": [
+      {
+        "timestamp": 1764400000,
+        "total": 310,
+        "cached": 120,
+        "blocked": 64,
+        "forwarded": 126
+      },
+      {
+        "timestamp": 1764400600,
+        "total": 295,
+        "cached": 101,
+        "blocked": 58,
+        "forwarded": 136
+      },
+      {
+        "timestamp": 1764401200,
+        "total": 402,
+        "cached": 150,
+        "blocked": 91,
+        "forwarded": 161
+      }
+    ],
+    "took": 0.0019
+  },
+  "lists": {
+    "lists": [
+      {
+        "address": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+        "comment": "Migrated from /etc/pihole/adlists.list",
+        "groups": [
+          0
+        ],
+        "enabled": true,
+        "id": 1,
+        "type": "block",
+        "number": 187654,
+        "status": 2
+      },
+      {
+        "address": "https://big.oisd.nl",
+        "comment": null,
+        "groups": [
+          0,
+          1
+        ],
+        "enabled": false,
+        "id": 2,
+        "type": "block",
+        "number": 0,
+        "status": 0
+      }
+    ],
+    "took": 0.0009
+  },
+  "summary": {
+    "queries": {
+      "total": 48213,
+      "blocked": 9874,
+      "percent_blocked": 20.479953,
+      "unique_domains": 3120,
+      "forwarded": 21876,
+      "cached": 16301,
+      "frequency": 0.55,
+      "types": {
+        "A": 30122,
+        "AAAA": 14004,
+        "HTTPS": 4087
+      },
+      "status": {
+        "GRAVITY": 9874,
+        "FORWARDED": 21876,
+        "CACHE": 16301
+      },
+      "replies": {
+        "IP": 31002,
+        "NODATA": 5120
+      }
+    },
+    "clients": {
+      "active": 14,
+      "total": 19
+    },
+    "gravity": {
+      "domains_being_blocked": 187654,
+      "last_update": 1764400000
+    },
+    "took": 0.0031
+  },
+  "top_clients": {
+    "clients": [
+      {
+        "ip": "192.168.1.20",
+        "name": "living-room-tv",
+        "count": 9120
+      },
+      {
+        "ip": "192.168.1.42",
+        "name": "",
+        "count": 990
+      }
+    ],
+    "total_queries": 48213,
+    "blocked_queries": 9874,
+    "took": 0.0005
+  },
+  "top_domains_blocked": {
+    "domains": [
+      {
+        "domain": "doubleclick.net",
+        "count": 1874
+      },
+      {
+        "domain": "googleadservices.com",
+        "count": 1203
+      },
+      {
+        "domain": "app-measurement.com",
+        "count": 811
+      }
+    ],
+    "total_queries": 48213,
+    "blocked_queries": 9874,
+    "took": 0.0007
+  }
+}
