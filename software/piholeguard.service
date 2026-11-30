@@ -1,7 +1,5 @@
 [Unit]
-Description=PiHoleGuard OLED panel
-After=network-online.target pihole-FTL.service
-Wants=network-online.target
+Description=PiHoleGuard OLED panel UI demo
 
 [Service]
 Type=simple
