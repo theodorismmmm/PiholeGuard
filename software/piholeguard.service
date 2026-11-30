@@ -1,0 +1,20 @@
+[Unit]
+Description=PiHoleGuard OLED panel
+After=network-online.target pihole-FTL.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+SupplementaryGroups=i2c gpio
+WorkingDirectory=/opt/piholeguard
+ExecStart=/usr/bin/ruby /opt/piholeguard/bin/piholeguard
+Environment=PIHOLEGUARD_CONFIG=/etc/piholeguard.json
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
