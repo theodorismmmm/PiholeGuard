@@ -67,18 +67,19 @@ module shield(){
   }
 }
 module port_usbc(){
-  translate([out[2]-wall_t-0.2, usb_y-5.2, z_hat_top-0.6])
-    cube([wall_t+1.2, 10.4, 4.2]);
+  usb_face = 121.0;
+  translate([usb_face, usb_y-6.0, z_hat_top-1.0])
+    cube([out[2]-usb_face+0.3, 12.0, 5.2]);
 }
 module port_switch(){
-  translate([sw_x-6.0, out[3]-wall_t-0.2, z_hat_top-0.4])
-    cube([12.0, wall_t+1.2, 3.6]);
+  translate([sw_x-7.0, 34.5, z_hat_top-0.6])
+    cube([14.0, out[3]-34.5+0.3, 4.2]);
 }
 module port_pi_left(){
-  translate([out[0]-0.2, sd_y-8.0, z_pi_bot-0.4])
-    cube([wall_t+1.2, 16.0, 8.5]);
-  translate([out[0]-0.2, hy(31.6)-1.0, z_pi_bot-0.2])
-    cube([wall_t+1.2, 14.0, 4.0]);
+  translate([out[0]-0.2, sd_y-9.0, z_pi_bot-0.6])
+    cube([-2.0-(out[0]-0.2), 18.0, 9.0]);
+  translate([out[0]-0.2, hy(31.6)-1.5, z_pi_bot-0.4])
+    cube([-1.0-(out[0]-0.2), 16.0, 5.2]);
 }
 module vent_floor(){
   slots(10, 7, 56, 28, 2.4, 4.6);

@@ -39,7 +39,7 @@ I wanted a battery so I can take it to other places, like a friend's house or wo
 ![Lid](case/preview/lid.png)
 ![Button caps](case/preview/button_caps.png)
 
-The acrylic case looks clean because it's transparent, and I don't like 3D-printed filament cases. It will be laser cut, so it's custom fitted to my board. It's held together with screws and is made of 10 layers.
+PLA case: bottom shell + lid (`case/pihole_case.scad` / `case/stl/`), snap lip and M2.5 corner screws from the nylon kit.
 
 ## BOM
 
