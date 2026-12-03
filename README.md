@@ -1,6 +1,6 @@
 # PiHoleGuard
 
-![Full assembly](journal/images/acrylic_assembled.png)
+![Full assembly](case/preview/assembly.png)
 
 PiHoleGuard is a tool that blocks ads network-wide. It runs on a Raspberry Pi Zero 2 W and a 1500 mAh lithium battery, so it even works without a power connection.
 
@@ -34,20 +34,21 @@ I wanted a battery so I can take it to other places, like a friend's house or wo
 
 ## Case
 
-![Top view](journal/images/acrylic_top_view.png)
-![Screen close-up](journal/images/acrylic_screen_closeup.png)
-![Battery in place](journal/images/acrylic_battery_in_place.png)
+![Assembly](case/preview/assembly.png)
+![Bottom shell](case/preview/bottom.png)
+![Lid](case/preview/lid.png)
+![Button caps](case/preview/button_caps.png)
 
 The acrylic case looks clean because it's transparent, and I don't like 3D-printed filament cases. It will be laser cut, so it's custom fitted to my board. It's held together with screws and is made of 10 layers.
 
 ## BOM
 
-[BOM.csv](BOM.csv), total 146.21 EUR
+[BOM.csv](BOM.csv), total 106.34 EUR
 
 ## Files
 
 - `pcb/` EasyEDA PCB, Gerbers, BOM and CPL for JLCPCB
-- `case/` OpenSCAD case source, laser files, full assembly STEP
+- `case/` `pihole_case.scad`, STLs in `case/stl/`, previews in `case/preview/`, legacy acrylic/laser files
 - `schematic/` schematic
 - `journal/` images
 
