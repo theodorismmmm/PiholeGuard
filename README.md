@@ -41,7 +41,7 @@ PLA FDM case: `case/pihole_case.scad`, STLs in `case/stl/`. Lid closes with four
 
 ## BOM
 
-[BOM.csv](BOM.csv), total 106.34 EUR
+[BOM.csv](BOM.csv), total 113.11 EUR
 
 ## Files
 
