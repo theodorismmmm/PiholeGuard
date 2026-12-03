@@ -51,10 +51,13 @@ module rr(x0,y0,x1,y1,r){
   translate([x0+r,y0+r]) offset(r) square([x1-x0-2*r, y1-y0-2*r]);
 }
 module outline(r=corner_r){
-  rr(out[0],out[1],out[2],out[3],r);
+  difference(){
+    rr(out[0],out[1],out[2],out[3],r);
+    translate([122.5, usb_y-8.0]) square([out[2]-122.5+1.0, 16.0]);
+  }
 }
-module inner_outline(inset=wall_t, r=corner_r-1.2){
-  rr(out[0]+inset, out[1]+inset, out[2]-inset, out[3]-inset, max(r,0.8));
+module inner_outline(inset=wall_t){
+  offset(-inset) outline();
 }
 module slots(x0,y0,x1,y1,w=2.2,p=4.4){
   for(x=[x0:p:x1-w]) translate([x,y0]) rr(0,0,w,y1-y0,w/2-0.01);
@@ -67,19 +70,18 @@ module shield(){
   }
 }
 module port_usbc(){
-  usb_face = 121.0;
-  translate([usb_face, usb_y-6.0, z_hat_top-1.0])
-    cube([out[2]-usb_face+0.3, 12.0, 5.2]);
+  translate([120.8, usb_y-6.0, z_hat_top-1.0])
+    cube([3.2, 12.0, 5.2]);
 }
 module port_switch(){
   translate([sw_x-7.0, 34.5, z_hat_top-0.6])
-    cube([14.0, out[3]-34.5+0.3, 4.2]);
+    cube([14.0, out[3]-34.5+0.3, z_lid0-(z_hat_top-0.6)+0.2]);
 }
 module port_pi_left(){
-  translate([out[0]-0.2, sd_y-9.0, z_pi_bot-0.6])
-    cube([-2.0-(out[0]-0.2), 18.0, 9.0]);
-  translate([out[0]-0.2, hy(31.6)-1.5, z_pi_bot-0.4])
-    cube([-1.0-(out[0]-0.2), 16.0, 5.2]);
+  translate([out[0]-0.5, sd_y-9.0, z_pi_bot-0.8])
+    cube([-1.8-(out[0]-0.5), 18.0, 9.5]);
+  translate([out[0]-0.5, hy(31.6)-1.5, z_pi_bot-0.6])
+    cube([-0.8-(out[0]-0.5), 16.0, 5.5]);
 }
 module vent_floor(){
   slots(10, 7, 56, 28, 2.4, 4.6);
@@ -147,8 +149,8 @@ module bottom_shell(){
     translate([0,0,z_lid0-lip_h])
       linear_extrude(lip_h+0.1)
         difference(){
-          inner_outline(wall_t-lip_t-tol, corner_r-1.6);
-          inner_outline(wall_t+0.05, corner_r-1.2);
+          inner_outline(wall_t-lip_t-tol);
+          inner_outline(wall_t+0.05);
         }
     port_usbc();
     port_switch();
@@ -183,8 +185,8 @@ module lid(){
       linear_extrude(lid_t) outline();
       translate([0,0,-lip_h+0.2])
         difference(){
-          linear_extrude(lip_h) inner_outline(wall_t-lip_t+0.05, corner_r-2.0);
-          translate([0,0,-0.1]) linear_extrude(lip_h+0.2) inner_outline(wall_t+0.15, corner_r-2.6);
+          linear_extrude(lip_h) inner_outline(wall_t-lip_t+0.05);
+          translate([0,0,-0.1]) linear_extrude(lip_h+0.2) inner_outline(wall_t+0.15);
         }
       translate([0,0,lid_t-0.7]) linear_extrude(0.7) lid_labels();
     }
