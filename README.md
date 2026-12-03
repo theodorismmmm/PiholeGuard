@@ -42,12 +42,12 @@ The acrylic case looks clean because it's transparent, and I don't like 3D-print
 
 ## BOM
 
-[BOM.csv](BOM.csv), total 146.21 EUR
+[BOM.csv](BOM.csv), total 106.34 EUR
 
 ## Files
 
 - `pcb/` EasyEDA PCB, Gerbers, BOM and CPL for JLCPCB
-- `case/` OpenSCAD case source, laser files, full assembly STEP
+- `case/` `pihole_case.scad`, `stl/pihole_case_bottom.stl`, `stl/pihole_case_lid.stl`, `stl/acrylic_case_button_caps.stl`, `previews/`, laser archive (`pihole_acrylic_case.scad`, `dxf/`, `svg/`, `sheets/`), `PiHoleGuard_full_assembly.step`
 - `schematic/` schematic
 - `journal/` images
 

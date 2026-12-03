@@ -1,13 +1,10 @@
 Qty,Item,Spec,Where,Note / example source
-1,Clear acrylic sheet,"3 mm colourless transparent PMMA, P2 384x384 mm","BOTTOM + F1..F8 (9 parts)","Formulor Acrylic glass XT colourless transparent 3 mm P2, material plus laser = 33.43 (quote 29 Nov 2026, incl VAT)"
-1,Grey opaque acrylic sheet,"3 mm grey opaque GS 7H32, P1 181x181 mm","TOP (and optional TOP_NOWINDOW)","Formulor Acrylic glass GS grey opaque 7H32 3 mm P1, laser-cut = 11.91 (quote 29 Nov 2026, incl VAT). Transparent grey no longer offered."
-4,Brass hex standoff,"M3 female-female, 5 mm A/F, total 24 mm (e.g. M3x12 F-F + M3x12 M-F stacked, or one 24 mm)","Corners, through F1..F8","Measure your 8-frame stack first: acrylic is +-0.2 mm per sheet; shim with M3 nylon washers or pick the nearest shorter length"
-8,Screw,"M3x6 button head (ISO 7380), black or stainless","4 through TOP, 4 through BOTTOM into standoffs","Corners are >30 mm from the Pi Wi-Fi antenna, metal OK there"
-4,Nylon spacer,"M2.5 x 3 mm F-F (or 3 mm nylon washers stack)","Between bottom plate and Pi","Nylon: these are ~20 mm from the Pi antenna"
-4,Nylon standoff,"M2.5 x 11 mm F-F","Pi -> HAT (Pi holes)","Matches the 11 mm header gap (2.5 mm Pi header + 8.5 mm socket)"
-2,Nylon standoff,"M2.5 x 15 mm F-F (+1 M2.5 nylon washer if needed)","Bottom plate -> HAT posts H5/H6 (over the battery)",
-6,Nylon screw,"M2.5 x 10 mm pan head","From below: bottom plate + spacer + Pi into the 11 mm standoffs (4), and into the 15 mm standoffs (2)",
-6,Nylon screw,"M2.5 x 5 mm pan head","HAT top into the standoffs",
-4,Rubber feet,"10 mm self-adhesive bumpons (e.g. 3M SJ5302), ~3 mm high","Engraved circles on the bottom plate",
-1,Double-sided foam tape,"~2 strips 1 mm","Battery to bottom plate (engraved outline)",
-1,Button caps,"stl/acrylic_case_button_caps.stl - 5x D-pad (6.2 mm stem) + 1x PWR (4.4 mm), cap length 6.7 mm","Print in PETG/PLA, flange down, no supports","Or use 6 mm round tact-switch caps cut to length"
+1,Bottom shell STL,case/stl/pihole_case_bottom.stl,Print flat on bed PLA,No supports. Source case/pihole_case.scad mode=stl_bottom
+1,Top lid STL,case/stl/pihole_case_lid.stl,Print flat on bed PLA,No supports. Source case/pihole_case.scad mode=stl_lid
+1,Button caps STL,case/stl/acrylic_case_button_caps.stl,5x D-pad + 1x PWR,Print flange down PLA/PETG no supports
+4,Nylon screw,M2.5 x 8-10 mm pan head,Lid corners into printed posts,From HW-M25 kit
+4,Nylon standoff,M2.5 x 11 mm F-F,Pi -> HAT,Matches the 11 mm header gap
+2,Nylon standoff,M2.5 x 15 mm F-F,Bottom posts H5/H6 over battery,From HW-M25 kit
+6,Nylon screw,M2.5 x 5-10 mm,Pi and HAT stack,From HW-M25 kit
+4,Rubber feet,10 mm self-adhesive ~3 mm,Bottom exterior,FEET in BOM.csv
+1,Double-sided foam tape,~2 strips 1 mm,Battery to floor,TAPE in BOM.csv
