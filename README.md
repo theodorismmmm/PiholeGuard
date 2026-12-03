@@ -34,11 +34,10 @@ I wanted a battery so I can take it to other places, like a friend's house or wo
 
 ## Case
 
-![Top view](journal/images/acrylic_top_view.png)
-![Screen close-up](journal/images/acrylic_screen_closeup.png)
-![Battery in place](journal/images/acrylic_battery_in_place.png)
+![Assembled](case/previews/assembled_iso.png)
+![Exploded](case/previews/exploded_iso.png)
 
-The acrylic case looks clean because it's transparent, and I don't like 3D-printed filament cases. It will be laser cut, so it's custom fitted to my board. It's held together with screws and is made of 10 layers.
+PLA FDM case: `case/pihole_case.scad`, STLs in `case/stl/`. Lid closes with four M2.5 screws into printed posts (from `HW-M25`).
 
 ## BOM
 

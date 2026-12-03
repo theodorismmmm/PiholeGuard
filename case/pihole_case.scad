@@ -33,6 +33,8 @@ usb_y = hy(17.5);
 sw_x = 105.0;
 sd_y = hy(16.9);
 m25_clear = 2.7;
+m25_tap = 2.2;
+m25_tap_h = 10.0;
 m25_head = 5.2;
 m25_head_h = 1.8;
 boss_od = 6.8;
@@ -93,7 +95,7 @@ module corner_posts(){
     translate([p[0], p[1], floor_t-0.01])
       difference(){
         cylinder(d=8.2, h=mate_z-floor_t+0.01);
-        translate([0,0,-0.1]) cylinder(d=m25_clear, h=mate_z-floor_t+0.3);
+        translate([0,0,mate_z-floor_t-m25_tap_h]) cylinder(d=m25_tap, h=m25_tap_h+0.2);
       }
   }
 }
@@ -126,8 +128,6 @@ module bottom_shell(){
       translate([p[0], hy(p[1]), -0.1]) cylinder(d=m25_clear, h=floor_t+0.2);
     for(p=concat(pi_holes, hat_posts))
       translate([p[0], hy(p[1]), -0.01]) cylinder(d=m25_head, h=m25_head_h);
-    for(p=corner_boss)
-      translate([p[0], p[1], -0.1]) cylinder(d=m25_clear, h=mate_z+0.2);
     port_usb();
     port_switch();
     port_sd();
