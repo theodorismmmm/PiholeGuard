@@ -40,4 +40,3 @@ SHIP-PIHUT,1,The Pi Hut shipping Germany,Shipping Germany,Shipping,The Pi Hut,Sh
 SHIP-REICHELT,1,Reichelt shipping Germany,Shipping Germany,Shipping,Reichelt,Shipping DE,5.95,https://www.reichelt.de/,Germany shipping from the 29 Nov 2026 quote.
 SHIP-JLCPCB,1,JLCPCB shipping Germany,Global Standard Direct Line,Shipping,JLCPCB,Shipping DE,1.37,https://jlcpcb.com/quote,Global Standard Direct Line USD 1.50 from the 30 Nov 2026 quote. Converted using the Frankfurter USD-EUR rate 0.91266 dated 2026-11-27.
 SHIP-ALIEXPRESS,1,AliExpress shipping Germany,AliExpress Selection Standard,Shipping,AliExpress,Shipping DE,0.00,https://de.aliexpress.com/,Free with AliExpress Choice because the Choice items are over 10 EUR. Delivery 5-10 Dec 2026.
-TOTAL,,TOTAL,,,,,113.11,,Sum of Qty x Unit_Price_EUR
