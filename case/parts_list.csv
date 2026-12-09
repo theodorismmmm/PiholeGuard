@@ -1,10 +1,12 @@
 Qty,Item,Spec,Where,Note / example source
-1,Bottom shell STL,cad/case/pihole_case_bottom.stl,Print flat on bed PLA,No supports. Source cad/case/pihole_case.py; STEP cad/case/pihole_case_bottom.step
-1,Top lid STL,cad/case/pihole_case_lid.stl,Print flat on bed PLA,No supports. Source cad/case/pihole_case.py; STEP cad/case/pihole_case_lid.step
-1,Button caps STL,cad/case/pihole_case_button_caps.stl,5x D-pad + 1x PWR,Print flange down PLA/PETG no supports
-4,Nylon screw,M2.5 x 8-10 mm pan head,Lid corners into 2.2 mm tap holes in posts,From HW-M25 kit; self-taps into PLA
-4,Nylon standoff,M2.5 x 11 mm F-F,Pi -> HAT,Matches the 11 mm header gap
-2,Nylon standoff,M2.5 x 15 mm F-F,Bottom posts H5/H6 over battery,From HW-M25 kit
-6,Nylon screw,M2.5 x 5-10 mm,Pi and HAT stack,From HW-M25 kit
+1,Bottom shell,cad/case/pihole_case_bottom.stl,JLC3DP 9600 Resin white,CASE-JLC3DP in BOM.csv. Source cad/case/pihole_case.py; STEP cad/case/pihole_case_bottom.step
+1,Top lid,cad/case/pihole_case_lid.stl,JLC3DP 9600 Resin white,CASE-JLC3DP in BOM.csv. STEP cad/case/pihole_case_lid.step
+6,Button caps,cad/case/pihole_case_button_caps.stl,JLC3DP 9600 Resin white,CASE-CAPS in BOM.csv. 5 D-pad caps and 1 power cap. Print flange down
+4,Nylon screw,M2.5 x 10-12 mm pan head,Underside of bottom shell into the 4 Pi standoffs,HW-M25 in BOM.csv. Goes through floor boss and Pi hole
+4,Nylon standoff,M2.5 x 11 mm F-F,Pi to HAT at H1-H4,HW-M25 in BOM.csv. Matches the 11 mm header gap
+4,Nylon screw,M2.5 x 5-6 mm pan head,HAT top onto the 4 standoffs at H1-H4,HW-M25 in BOM.csv
+2,Nylon screw,M2.5 x 20 mm pan head,Underside of bottom shell through posts H5 and H6 into the HAT,HW-M25 in BOM.csv. The printed posts reach the HAT underside
+2,Nylon nut,M2.5,Top of HAT at H5 and H6,HW-M25 in BOM.csv
+4,Nylon screw,M2.5 x 8-10 mm pan head,Lid corners into 2.2 mm tap holes in the corner posts,HW-M25 in BOM.csv. Self-tapping
 4,Rubber feet,10 mm self-adhesive ~3 mm,Bottom exterior,FEET in BOM.csv
-1,Double-sided foam tape,~2 strips 1 mm,Battery to floor,TAPE in BOM.csv
+2,Double-sided foam tape strip,1 mm x 10 mm,Battery to floor,TAPE in BOM.csv
