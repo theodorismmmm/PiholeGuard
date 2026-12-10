@@ -8,5 +8,3 @@ Qty,Item,Spec,Where,Note / example source
 2,Nylon screw,M2.5 x 20 mm pan head,Underside of bottom shell through posts H5 and H6 into the HAT,HW-M25 in BOM.csv. The printed posts reach the HAT underside
 2,Nylon nut,M2.5,Top of HAT at H5 and H6,HW-M25 in BOM.csv
 4,Nylon screw,M2.5 x 8-10 mm pan head,Lid corners into 2.2 mm tap holes in the corner posts,HW-M25 in BOM.csv. Self-tapping
-4,Rubber feet,10 mm self-adhesive ~3 mm,Bottom exterior,FEET in BOM.csv
-2,Double-sided foam tape strip,1 mm x 10 mm,Battery to floor,TAPE in BOM.csv
